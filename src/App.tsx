@@ -331,47 +331,120 @@ function Cursor() {
 /*  Intro + page transition                                            */
 /* ================================================================== */
 
+/* iPhone-style outgoing call: calling… → connected → into the site */
+const CALL_KEYS: { l: string; d: string }[] = [
+  { l: 'mute', d: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6 9a6 6 0 0 0 12 0M12 18v3M4 4l16 16' },
+  { l: 'keypad', d: 'M6 5h.01M12 5h.01M18 5h.01M6 11h.01M12 11h.01M18 11h.01M6 17h.01M12 17h.01M18 17h.01M12 21h.01' },
+  { l: 'speaker', d: 'M4 9v6h4l5 4V5L8 9H4Zm12-1a5 5 0 0 1 0 8m2-11a9 9 0 0 1 0 14' },
+  { l: 'add call', d: 'M12 5v14M5 12h14' },
+  { l: 'FaceTime', d: 'M3 7h12v10H3zM15 10l6-3v10l-6-3' },
+  { l: 'contacts', d: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0' },
+];
+
 function Dialer({ onDone }: { onDone: () => void }) {
-  const [phase, setPhase] = useState(0);
-  const [typed, setTyped] = useState('');
+  const [phase, setPhase] = useState<0 | 1 | 2>(0); // calling, connected, leaving
+  const [secs, setSecs] = useState(0);
+  const [dots, setDots] = useState('');
+  const leave = useCallback(() => {
+    setPhase(2);
+    window.setTimeout(onDone, 750);
+  }, [onDone]);
+
   useEffect(() => {
     if (reduced()) {
       onDone();
       return;
     }
-    let i = 0;
-    const typer = window.setInterval(() => {
-      i++;
-      setTyped(ME.short.slice(0, i));
-      if (i >= ME.short.length) window.clearInterval(typer);
-    }, 100);
-    const ts = [window.setTimeout(() => setPhase(1), 1300), window.setTimeout(() => setPhase(2), 2000), window.setTimeout(onDone, 2700)];
+    const d = window.setInterval(() => setDots((s) => (s.length >= 3 ? '' : s + '.')), 380);
+    const t1 = window.setTimeout(() => setPhase(1), 1900);
+    const t2 = window.setTimeout(leave, 3700);
     return () => {
-      window.clearInterval(typer);
-      ts.forEach(window.clearTimeout);
+      window.clearInterval(d);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
     };
-  }, [onDone]);
+  }, [onDone, leave]);
+
+  useEffect(() => {
+    if (phase !== 1) return;
+    const t = window.setInterval(() => setSecs((s) => s + 1), 600);
+    return () => window.clearInterval(t);
+  }, [phase]);
+
+  const connected = phase >= 1;
+  const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+  const ss = String(secs % 60).padStart(2, '0');
+
   return (
     <div
-      className="fixed inset-0 z-[200] bg-bg grid-bg flex flex-col items-center justify-center transition-[clip-path] duration-700 ease-[cubic-bezier(.76,0,.24,1)]"
-      style={{ clipPath: phase === 2 ? 'inset(0 0 100% 0)' : 'inset(0 0 0 0)' }}
+      className="fixed inset-0 z-[200] overflow-hidden bg-black text-white transition-all duration-700 ease-[cubic-bezier(.76,0,.24,1)]"
+      style={{ opacity: phase === 2 ? 0 : 1, transform: phase === 2 ? 'scale(1.06)' : 'none', filter: phase === 2 ? 'blur(8px)' : 'none' }}
       role="status"
-      aria-label="Loading"
+      aria-label={connected ? 'Call connected' : 'Calling Prottoy'}
     >
-      <div className="relative w-20 h-20">
-        {phase === 0 && [0, 1, 2].map((k) => <span key={k} className="absolute inset-0 rounded-full border border-blue" style={{ animation: `ring 1.8s ${k * 0.6}s ease-out infinite` }} />)}
-        <img src={img('me-face.webp')} alt="" className="relative w-20 h-20 rounded-full object-cover border-2 border-blue" />
-        <span className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full grid place-items-center transition-colors duration-300" style={{ background: phase >= 1 ? '#4ADE80' : '#3B82F6' }}>
-          <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden>
-            <path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z" fill="#0E1116" />
-          </svg>
-        </span>
+      {/* blurred photo wallpaper */}
+      <img src={img('me.webp')} alt="" className="absolute inset-0 w-full h-full object-cover scale-125 blur-[60px] opacity-70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/45 to-black/80" />
+      <div className="absolute inset-0 transition-opacity duration-1000" style={{ opacity: connected ? 1 : 0, background: 'radial-gradient(60% 45% at 50% 38%, rgba(74,222,128,.18), transparent 70%)' }} />
+
+      <div className="relative h-full w-full max-w-[460px] mx-auto flex flex-col items-center justify-between px-6 pt-[7vh] pb-[5vh]">
+        {/* header */}
+        <div className="text-center" style={{ animation: 'up .7s cubic-bezier(.2,.8,.2,1) both' }}>
+          <p className="h-7 flex items-center justify-center">
+            {connected ? (
+              <span className="rounded-full bg-white/15 backdrop-blur-md px-3 py-1 text-xs font-medium flex items-center gap-2" style={{ animation: 'up .4s both' }}>
+                <span className="w-1.5 h-1.5 rounded-full bg-live live-dot" /> Connected · B2B Sales
+              </span>
+            ) : (
+              <span className="text-[13px] md:text-sm text-white/60 tracking-wide">mobile</span>
+            )}
+          </p>
+          <p className="mt-1 font-semibold tracking-tight leading-none" style={{ fontSize: 'clamp(2rem, 5.6vh, 3.2rem)' }}>
+            {ME.short}
+          </p>
+          <p className="mt-2 h-6 text-base md:text-lg tabular-nums transition-colors duration-500" style={{ color: connected ? '#4ADE80' : 'rgba(255,255,255,.7)' }}>
+            {connected ? `${mm}:${ss}` : `calling${dots}`}
+          </p>
+        </div>
+
+        {/* avatar */}
+        <div className="relative grid place-items-center" style={{ animation: 'up .8s .1s cubic-bezier(.2,.8,.2,1) both', ['--av' as string]: 'min(24vh, 13rem)' }}>
+          {!connected &&
+            [0, 1, 2].map((k) => (
+              <span key={k} className="absolute rounded-full border border-white/40" style={{ width: 'var(--av)', height: 'var(--av)', animation: `ring 2.1s ${k * 0.7}s ease-out infinite` }} />
+            ))}
+          <div className={`relative rounded-full p-1 transition-all duration-700 ${connected ? 'bg-live shadow-[0_0_60px_rgba(74,222,128,.45)]' : 'bg-white/25'}`} style={{ width: 'var(--av)', height: 'var(--av)' }}>
+            <img src={img('me-face.webp')} alt="" className="w-full h-full rounded-full object-cover" />
+          </div>
+        </div>
+
+        {/* keys + end call */}
+        <div className="w-full" style={{ animation: 'up .8s .2s cubic-bezier(.2,.8,.2,1) both', ['--key' as string]: 'min(8.2vh, 76px)' }}>
+          <div className="grid grid-cols-3 gap-x-6 justify-items-center" style={{ rowGap: '2.4vh' }}>
+            {CALL_KEYS.map((k) => {
+              const on = connected && k.l === 'speaker';
+              return (
+                <div key={k.l} className="flex flex-col items-center gap-1.5">
+                  <span style={{ width: 'var(--key)', height: 'var(--key)' }} className={`rounded-full grid place-items-center backdrop-blur-xl transition-colors duration-500 ${on ? 'bg-white text-black' : 'bg-white/15 text-white'}`}>
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d={k.d} />
+                    </svg>
+                  </span>
+                  <span className="text-[12px] text-white/80">{k.l}</span>
+                </div>
+              );
+            })}
+          </div>
+          <div className="flex flex-col items-center gap-1.5" style={{ marginTop: '3.6vh' }}>
+            <button onClick={leave} style={{ width: 'var(--key)', height: 'var(--key)' }} className="rounded-full bg-[#EB4E3D] grid place-items-center hover:scale-105 active:scale-95 transition-transform" aria-label="End call and enter the site">
+              <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden style={{ transform: 'rotate(135deg)' }}>
+                <path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z" fill="#fff" />
+              </svg>
+            </button>
+            <span className="text-[11px] text-white/50">tap to skip</span>
+          </div>
+        </div>
       </div>
-      <p className="mt-6 text-2xl font-bold tracking-tight">
-        {typed}
-        <span className="animate-blink text-blue">_</span>
-      </p>
-      <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.25em] text-mute">{phase === 0 ? 'Calling…' : 'Connected · 00:01'}</p>
     </div>
   );
 }
