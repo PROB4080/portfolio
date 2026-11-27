@@ -1,6 +1,6 @@
 # Md Parvez Sarker Prottoy · Portfolio
 
-B2B sales & business development portfolio. Live at https://prob4080.github.io/portfolio/
+B2B sales & business development portfolio: five pages (Home, Experience, How I sell, Skills, Contact) with hash routing.
 
 React + Vite + TypeScript + Tailwind CSS. No UI or animation libraries.
 

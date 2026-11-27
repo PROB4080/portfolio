@@ -4,18 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        night: '#131110',
-        coal: '#1C1916',
-        espresso: '#2B221C',
-        cream: '#F1EBE1',
-        copper: '#D2894C',
-        brass: '#E9C46A',
-        mute: '#8F857A',
+        bg: '#0E1116',
+        panel: '#141920',
+        panel2: '#1A2029',
+        line: '#252C37',
+        ink: '#F2F4F7',
+        mute: '#8A94A6',
+        blue: { DEFAULT: '#3B82F6', soft: '#93C5FD', deep: '#1D4ED8' },
+        live: '#4ADE80',
       },
       fontFamily: {
-        serif: ['Fraunces', 'Georgia', 'serif'],
-        sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
-        mono: ['"DM Mono"', 'ui-monospace', 'monospace'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
     },
   },
