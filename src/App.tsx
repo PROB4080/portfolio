@@ -645,7 +645,7 @@ function Hero({ ready }: { ready: boolean }) {
             <span className="live-dot w-2 h-2 rounded-full bg-live" /> Open to remote roles
           </p>
           <h1 className="text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold tracking-tight leading-[1.04]" style={show(320)}>
-            I turn cold lists into <span className="text-transparent [-webkit-text-stroke:1.5px_#F5F5F5]">closed deals.</span>
+            I turn cold lists into <span className="text-transparent bg-clip-text bg-gradient-to-b from-white via-[#d6d6d6] to-[#6f6f6f] pb-[0.08em]">closed deals.</span>
           </h1>
           <p className="mt-6 text-mute text-base md:text-lg max-w-lg leading-relaxed" style={show(450)}>
             {ME.name}. B2B sales and business development for US & Canadian markets, from the first cold call to repeat business.
