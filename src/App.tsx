@@ -1006,7 +1006,7 @@ function Experience() {
       <h2 className="font-serif text-5xl md:text-7xl leading-[0.95] tracking-tight">
         From the phones <em className="text-copper">to the close.</em>
       </h2>
-      <p className="mt-6 text-cream/65 text-lg max-w-md">Four years, eight roles, one direction: closer to the revenue.</p>
+      <p className="mt-6 text-cream/65 text-lg max-w-md">Since 2022: eight roles, one direction. Closer to the revenue.</p>
       {desktop && <p className="mt-10 font-mono text-[11px] uppercase tracking-wider text-mute">Keep scrolling →</p>}
     </div>
   );
