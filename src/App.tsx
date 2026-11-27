@@ -21,7 +21,7 @@ const ME = {
 };
 
 const STATS = [
-  { v: '3+', l: 'Years in sales & outreach' },
+  { v: '4+', l: 'Years in sales & outreach' },
   { v: '100–150', l: 'Calls a day at peak' },
   { v: '25–35', l: 'Qualified meetings a month' },
   { v: '$200K–250K', l: 'Closed B2B revenue' },
@@ -663,7 +663,7 @@ function Hero({ ready }: { ready: boolean }) {
           </div>
           <div className="mt-10 flex items-center gap-6 text-sm text-mute" style={show(700)}>
             <span>
-              <b className="text-ink">3+ yrs</b> in sales
+              <b className="text-ink">4+ yrs</b> in sales
             </span>
             <span className="w-px h-4 bg-line" />
             <span>
