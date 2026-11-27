@@ -257,7 +257,7 @@ function Magnetic({ children, className = '', href: to, onClick, external }: { c
   );
 }
 
-const btnPrimary = 'rounded-full bg-blue text-white px-5 py-2.5 text-sm font-semibold hover:bg-ink hover:text-bg';
+const btnPrimary = 'rounded-full bg-ink text-bg px-5 py-2.5 text-sm font-semibold hover:bg-[#cfcfcf]';
 const btnGhost = 'rounded-full border border-line px-5 py-2.5 text-sm font-semibold hover:border-ink';
 
 function Arrow({ className = '' }: { className?: string }) {
@@ -318,9 +318,9 @@ function Cursor() {
       <div ref={ring} className="fixed top-0 left-0 z-[299] pointer-events-none" aria-hidden>
         <div
           className="rounded-full border grid place-items-center transition-all duration-300 ease-out"
-          style={{ width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2, borderColor: mode === 'label' ? 'transparent' : 'rgba(147,197,253,.6)', background: mode === 'label' ? '#3B82F6' : 'transparent' }}
+          style={{ width: size, height: size, marginLeft: -size / 2, marginTop: -size / 2, borderColor: mode === 'label' ? 'transparent' : 'rgba(255,255,255,.55)', background: mode === 'label' ? '#F5F5F5' : 'transparent' }}
         >
-          <span className="font-mono text-[9px] uppercase tracking-wider text-white">{label}</span>
+          <span className="font-mono text-[9px] uppercase tracking-wider text-bg">{label}</span>
         </div>
       </div>
     </>
@@ -385,7 +385,7 @@ function Dialer({ onDone }: { onDone: () => void }) {
       {/* blurred photo wallpaper */}
       <img src={img('me.webp')} alt="" className="absolute inset-0 w-full h-full object-cover scale-125 blur-[60px] opacity-70" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/45 to-black/80" />
-      <div className="absolute inset-0 transition-opacity duration-1000" style={{ opacity: connected ? 1 : 0, background: 'radial-gradient(60% 45% at 50% 38%, rgba(74,222,128,.18), transparent 70%)' }} />
+      <div className="absolute inset-0 transition-opacity duration-1000" style={{ opacity: connected ? 1 : 0, background: 'radial-gradient(60% 45% at 50% 38%, rgba(255,255,255,.12), transparent 70%)' }} />
 
       <div className="relative h-full w-full max-w-[460px] mx-auto flex flex-col items-center justify-between px-6 pt-[7vh] pb-[5vh]">
         {/* header */}
@@ -402,7 +402,7 @@ function Dialer({ onDone }: { onDone: () => void }) {
           <p className="mt-1 font-semibold tracking-tight leading-none" style={{ fontSize: 'clamp(2rem, 5.6vh, 3.2rem)' }}>
             {ME.short}
           </p>
-          <p className="mt-2 h-6 text-base md:text-lg tabular-nums transition-colors duration-500" style={{ color: connected ? '#4ADE80' : 'rgba(255,255,255,.7)' }}>
+          <p className="mt-2 h-6 text-base md:text-lg tabular-nums transition-colors duration-500" style={{ color: connected ? '#FFFFFF' : 'rgba(255,255,255,.7)' }}>
             {connected ? `${mm}:${ss}` : `calling${dots}`}
           </p>
         </div>
@@ -413,7 +413,7 @@ function Dialer({ onDone }: { onDone: () => void }) {
             [0, 1, 2].map((k) => (
               <span key={k} className="absolute rounded-full border border-white/40" style={{ width: 'var(--av)', height: 'var(--av)', animation: `ring 2.1s ${k * 0.7}s ease-out infinite` }} />
             ))}
-          <div className={`relative rounded-full p-1 transition-all duration-700 ${connected ? 'bg-live shadow-[0_0_60px_rgba(74,222,128,.45)]' : 'bg-white/25'}`} style={{ width: 'var(--av)', height: 'var(--av)' }}>
+          <div className={`relative rounded-full p-1 transition-all duration-700 ${connected ? 'bg-white shadow-[0_0_60px_rgba(255,255,255,.35)]' : 'bg-white/25'}`} style={{ width: 'var(--av)', height: 'var(--av)' }}>
             <img src={img('me-face.webp')} alt="" className="w-full h-full rounded-full object-cover" />
           </div>
         </div>
@@ -436,9 +436,9 @@ function Dialer({ onDone }: { onDone: () => void }) {
             })}
           </div>
           <div className="flex flex-col items-center gap-1.5" style={{ marginTop: '3.6vh' }}>
-            <button onClick={leave} style={{ width: 'var(--key)', height: 'var(--key)' }} className="rounded-full bg-[#EB4E3D] grid place-items-center hover:scale-105 active:scale-95 transition-transform" aria-label="End call and enter the site">
+            <button onClick={leave} style={{ width: 'var(--key)', height: 'var(--key)' }} className="rounded-full bg-white grid place-items-center hover:scale-105 active:scale-95 transition-transform" aria-label="End call and enter the site">
               <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden style={{ transform: 'rotate(135deg)' }}>
-                <path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z" fill="#fff" />
+                <path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z" fill="#0A0A0A" />
               </svg>
             </button>
             <span className="text-[11px] text-white/50">tap to skip</span>
@@ -515,7 +515,7 @@ function Nav({ route }: { route: Route }) {
             {pill && <li aria-hidden className="absolute top-1 bottom-1 rounded-full bg-blue transition-all duration-500 ease-[cubic-bezier(.2,.8,.2,1)]" style={{ left: pill.x, width: pill.w }} />}
             {PAGES.map((p) => (
               <li key={p.r} className="relative">
-                <a href={href(p.r)} data-r={p.r} data-cursor="big" aria-current={route === p.r ? 'page' : undefined} className={`block px-4 py-1.5 rounded-full transition-colors ${route === p.r ? 'text-white' : 'text-mute hover:text-ink'}`}>
+                <a href={href(p.r)} data-r={p.r} data-cursor="big" aria-current={route === p.r ? 'page' : undefined} className={`block px-4 py-1.5 rounded-full transition-colors ${route === p.r ? 'text-bg' : 'text-mute hover:text-ink'}`}>
                   {p.label}
                 </a>
               </li>
@@ -557,7 +557,7 @@ function PageHead({ n, label, title, sub }: { n: string; label: string; title: s
   return (
     <section className="pt-32 md:pt-40 pb-12 md:pb-16 relative overflow-hidden">
       <div className="absolute inset-0 grid-bg [mask-image:radial-gradient(70%_80%_at_50%_0%,black,transparent)] pointer-events-none" />
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full bg-blue/15 blur-3xl pointer-events-none" />
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full bg-white/[0.05] blur-3xl pointer-events-none" />
       <Wrap className="relative">
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mute mb-5" style={{ animation: 'up .7s both' }}>
           <span className="text-blue-soft">{n}</span> / {label}
@@ -579,12 +579,12 @@ function NextPage({ to }: { to: Route }) {
     <Wrap className="py-16 md:py-20">
       <a href={href(to)} data-cursor="go" className="group block rounded-3xl border border-line bg-panel p-8 md:p-12 hover:border-blue transition-colors relative overflow-hidden">
         <div className="absolute inset-0 bg-blue origin-bottom scale-y-0 group-hover:scale-y-100 transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)]" />
-        <div className="relative flex items-center justify-between gap-6">
+        <div className="relative flex items-center justify-between gap-6 group-hover:text-bg transition-colors duration-300">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mute group-hover:text-white/80">Next page · {p.n}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mute group-hover:text-bg/70">Next page · {p.n}</p>
             <p className="mt-2 text-3xl md:text-5xl font-extrabold tracking-tight">{p.label}</p>
           </div>
-          <span className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-line group-hover:border-white grid place-items-center transition-transform duration-500 group-hover:-rotate-45">
+          <span className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-line group-hover:border-bg grid place-items-center transition-transform duration-500 group-hover:-rotate-45">
             <Arrow />
           </span>
         </div>
@@ -645,7 +645,7 @@ function Hero({ ready }: { ready: boolean }) {
             <span className="live-dot w-2 h-2 rounded-full bg-live" /> Open to remote roles
           </p>
           <h1 className="text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold tracking-tight leading-[1.04]" style={show(320)}>
-            I turn cold lists into <span className="text-blue">closed deals.</span>
+            I turn cold lists into <span className="text-transparent [-webkit-text-stroke:1.5px_#F5F5F5]">closed deals.</span>
           </h1>
           <p className="mt-6 text-mute text-base md:text-lg max-w-lg leading-relaxed" style={show(450)}>
             {ME.name}. B2B sales and business development for US & Canadian markets, from the first cold call to repeat business.
@@ -680,13 +680,13 @@ function Hero({ ready }: { ready: boolean }) {
           {/* name behind */}
           <p
             className="absolute inset-x-0 top-6 text-center font-extrabold tracking-tighter leading-none text-[22vw] sm:text-[9rem] lg:text-[10rem] select-none pointer-events-none"
-            style={{ color: 'transparent', WebkitTextStroke: '1px rgba(147,197,253,.18)', transform: `translate(${m.x * -24}px, ${m.y * -12 + y * 0.1}px)` }}
+            style={{ color: 'transparent', WebkitTextStroke: '1px rgba(255,255,255,.12)', transform: `translate(${m.x * -24}px, ${m.y * -12 + y * 0.1}px)` }}
             aria-hidden
           >
             PROTTOY
           </p>
           {/* glow */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/3 w-[80%] aspect-square rounded-full bg-blue/25 blur-3xl" style={{ transform: `translate(calc(-50% + ${m.x * 30}px), calc(-33% + ${m.y * 20}px))` }} />
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/3 w-[80%] aspect-square rounded-full bg-white/[0.07] blur-3xl" style={{ transform: `translate(calc(-50% + ${m.x * 30}px), calc(-33% + ${m.y * 20}px))` }} />
           <div className="absolute left-1/2 bottom-0 w-[88%] h-[72%] -translate-x-1/2 rounded-t-[200px] border border-line bg-gradient-to-b from-panel2 to-bg" />
           <img
             src={img('me-cutout.webp')}
@@ -701,7 +701,7 @@ function Hero({ ready }: { ready: boolean }) {
               const t = TOASTS[(toast + k) % TOASTS.length];
               return (
                 <div key={`${toast}-${k}`} className="mb-2.5 flex items-center gap-3 rounded-2xl bg-panel/85 backdrop-blur-md border border-line px-3.5 py-2.5 shadow-2xl" style={{ animation: `toastIn .55s ${k * 110}ms cubic-bezier(.2,.9,.3,1.2) both`, opacity: k ? 0.55 : 1 }}>
-                  <span className="w-7 h-7 shrink-0 rounded-full bg-blue/20 text-blue-soft grid place-items-center text-xs">{t.icon}</span>
+                  <span className="w-7 h-7 shrink-0 rounded-full bg-white/[0.07] text-blue-soft grid place-items-center text-xs">{t.icon}</span>
                   <span className="min-w-0">
                     <span className="block text-xs sm:text-sm font-semibold truncate">{t.t}</span>
                     <span className="block font-mono text-[10px] text-mute truncate">{t.s}</span>
@@ -779,13 +779,13 @@ function TiltCard({ to, n, title, body, children }: { to: Route; n: string; titl
       onPointerMove={move}
       onPointerLeave={() => el.current && (el.current.style.transform = '')}
       className="group relative block rounded-3xl border border-line bg-panel p-6 md:p-7 overflow-hidden transition-[transform,border-color] duration-300 ease-out hover:border-blue/60"
-      style={{ backgroundImage: 'radial-gradient(400px circle at var(--gx,50%) var(--gy,0%), rgba(59,130,246,.14), transparent 60%)' }}
+      style={{ backgroundImage: 'radial-gradient(400px circle at var(--gx,50%) var(--gy,0%), rgba(255,255,255,.08), transparent 60%)' }}
     >
       <div className="h-36 rounded-2xl border border-line bg-bg/60 mb-6 overflow-hidden relative">{children}</div>
       <p className="font-mono text-[11px] text-blue-soft">{n}</p>
       <div className="mt-1 flex items-center justify-between gap-3">
         <h3 className="text-xl font-bold tracking-tight">{title}</h3>
-        <span className="w-9 h-9 rounded-full border border-line grid place-items-center group-hover:bg-blue group-hover:border-blue transition-all duration-300 group-hover:-rotate-45">
+        <span className="w-9 h-9 rounded-full border border-line grid place-items-center group-hover:bg-ink group-hover:text-bg group-hover:border-ink transition-all duration-300 group-hover:-rotate-45">
           <Arrow />
         </span>
       </div>
@@ -852,7 +852,7 @@ function HomePage({ ready }: { ready: boolean }) {
               {['HubSpot', 'Pipedrive', 'Odoo', 'Cold calling', '2D'].map((t, k) => (
                 <span
                   key={t}
-                  className={`absolute rounded-full px-2.5 py-1 text-[10px] font-semibold transition-transform duration-500 ${k < 3 ? 'bg-ink text-bg' : k < 4 ? 'bg-blue text-white' : 'bg-blue-soft text-bg'}`}
+                  className={`absolute rounded-full px-2.5 py-1 text-[10px] font-semibold transition-transform duration-500 ${k < 3 ? 'bg-ink text-bg' : k < 4 ? 'bg-[#2C2C2C] text-ink border border-[#444]' : 'bg-blue-soft text-bg'}`}
                   style={{ left: 12 + ((k * 53) % 150), bottom: 8 + (k % 2) * 24, transform: `rotate(${(k % 2 ? 8 : -6) + k}deg)`, transitionDelay: `${k * 40}ms` }}
                 >
                   {t}
@@ -864,7 +864,7 @@ function HomePage({ ready }: { ready: boolean }) {
             <TiltCard to="contact" n="05" title="Contact" body="Write me a message that lands on WhatsApp or email.">
               <div className="absolute inset-4 flex flex-col gap-2">
                 <span className="self-start rounded-2xl rounded-tl-sm bg-panel2 px-3 py-1.5 text-[10px] text-mute">Hi Prottoy, we need a closer…</span>
-                <span className="self-end rounded-2xl rounded-tr-sm bg-blue px-3 py-1.5 text-[10px] text-white translate-y-2 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">Let’s talk this week 👋</span>
+                <span className="self-end rounded-2xl rounded-tr-sm bg-blue px-3 py-1.5 text-[10px] text-bg translate-y-2 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">Let’s talk this week 👋</span>
               </div>
             </TiltCard>
           </Fade>
@@ -901,7 +901,7 @@ function ExperiencePage() {
           {(['All', 'Sales', 'Lead gen', 'Leadership', 'Creative'] as const).map((c) => {
             const count = c === 'All' ? JOBS.length : JOBS.filter((j) => j.cats.includes(c)).length;
             return (
-              <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={`rounded-full px-4 py-2 text-sm font-medium border transition-all ${cat === c ? 'bg-blue border-blue text-white' : 'border-line text-mute hover:text-ink hover:border-mute'}`}>
+              <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={`rounded-full px-4 py-2 text-sm font-medium border transition-all ${cat === c ? 'bg-blue border-blue text-bg' : 'border-line text-mute hover:text-ink hover:border-mute'}`}>
                 {c} <span className="font-mono text-[10px] opacity-70 ml-1">{count}</span>
               </button>
             );
@@ -970,7 +970,7 @@ function ExperiencePage() {
             <p className="text-mute mt-1">Green University of Bangladesh · 2024</p>
             <p className="mt-4 text-sm text-mute">Why it matters: I sell software, SaaS and AI automation. Understanding how it’s built makes discovery calls sharper.</p>
           </div>
-          <div className="rounded-3xl border border-line bg-gradient-to-br from-blue/20 to-panel p-7">
+          <div className="rounded-3xl border border-line bg-gradient-to-br from-white/[0.06] to-panel p-7">
             <Label>Side note</Label>
             <h3 className="text-xl font-bold tracking-tight">Co-founded a digital agency</h3>
             <p className="text-mute mt-1">BeingVirtuals: VAs, websites, design and growth support.</p>
@@ -1105,7 +1105,7 @@ function Sold() {
       }}
     >
       {SOLD.map((s, i) => (
-        <div key={s.t} data-spot className="group bg-panel p-6 min-h-[150px] flex flex-col justify-between" style={{ backgroundImage: 'radial-gradient(260px circle at var(--x,-100px) var(--y,-100px), rgba(59,130,246,.18), transparent 60%)' }}>
+        <div key={s.t} data-spot className="group bg-panel p-6 min-h-[150px] flex flex-col justify-between" style={{ backgroundImage: 'radial-gradient(260px circle at var(--x,-100px) var(--y,-100px), rgba(255,255,255,.09), transparent 60%)' }}>
           <span className="font-mono text-[11px] text-mute">{String(i + 1).padStart(2, '0')}</span>
           <div>
             <h3 className="font-bold tracking-tight group-hover:text-blue-soft transition-colors">{s.t}</h3>
@@ -1114,8 +1114,8 @@ function Sold() {
         </div>
       ))}
       <a href={href('contact')} data-cursor="go" className="bg-blue p-6 min-h-[150px] flex flex-col justify-between hover:bg-blue-deep transition-colors">
-        <span className="font-mono text-[11px] text-white/70">08</span>
-        <h3 className="font-bold tracking-tight text-white">Yours could be next →</h3>
+        <span className="font-mono text-[11px] text-bg/60">08</span>
+        <h3 className="font-bold tracking-tight text-bg">Yours could be next →</h3>
       </a>
     </div>
   );
@@ -1216,7 +1216,7 @@ function Objections() {
 function Bubble({ who, children }: { who: 'me' | 'them'; children: ReactNode }) {
   return (
     <div className={`max-w-[85%] ${who === 'me' ? 'self-start' : 'self-end'}`} style={{ animation: 'toastIn .4s cubic-bezier(.2,.9,.3,1.2) both' }}>
-      <div className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${who === 'me' ? 'bg-panel2 rounded-tl-sm' : 'bg-blue text-white rounded-tr-sm'}`}>{children}</div>
+      <div className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${who === 'me' ? 'bg-panel2 rounded-tl-sm' : 'bg-blue text-bg rounded-tr-sm'}`}>{children}</div>
     </div>
   );
 }
@@ -1354,7 +1354,7 @@ function ToolPile() {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-wider text-mute">
           <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-ink" /> Tools</span>
-          <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-blue" /> Skills</span>
+          <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-[#2C2C2C] border border-[#555]" /> Skills</span>
           <span className="flex items-center gap-1.5"><i className="w-2 h-2 rounded-full bg-blue-soft" /> Creative</span>
         </div>
         <button onClick={() => setDrop((k) => k + 1)} className="font-mono text-[10px] uppercase tracking-wider rounded-full border border-line px-3 py-1.5 hover:border-ink transition-colors">
@@ -1389,7 +1389,7 @@ function ToolPile() {
               h.ly = p.y;
             }}
             onPointerUp={() => (held.current = null)}
-            className={`absolute top-0 left-0 touch-none select-none whitespace-nowrap rounded-full px-4 md:px-5 py-2 md:py-2.5 text-sm md:text-base font-semibold cursor-grab active:cursor-grabbing will-change-transform ${t.k === 'tool' ? 'bg-ink text-bg' : t.k === 'skill' ? 'bg-blue text-white' : 'bg-blue-soft text-bg'}`}
+            className={`absolute top-0 left-0 touch-none select-none whitespace-nowrap rounded-full px-4 md:px-5 py-2 md:py-2.5 text-sm md:text-base font-semibold cursor-grab active:cursor-grabbing will-change-transform ${t.k === 'tool' ? 'bg-ink text-bg' : t.k === 'skill' ? 'bg-[#2C2C2C] text-ink border border-[#444]' : 'bg-blue-soft text-bg'}`}
             style={{ transform: 'translate(-999px,-999px)' }}
           >
             {t.n}
@@ -1440,28 +1440,28 @@ function Buddy() {
         <ellipse cx="200" cy="398" rx={squash ? 110 : 90} ry="12" fill="rgba(0,0,0,.4)" style={{ transition: 'rx .18s' }} />
         <g style={{ transformOrigin: '200px 395px', transform: squash ? 'scale(1.12,.86)' : 'scale(1,1)', transition: 'transform .18s cubic-bezier(.3,1.8,.5,1)' }}>
           <g className="animate-floaty">
-            <path d="M110 250 Q110 150 200 150 Q290 150 290 250 L290 330 Q290 392 200 392 Q110 392 110 330 Z" fill="#3A2C22" />
-            <path d="M200 200 L168 392 L232 392 Z" fill="#F2F4F7" />
-            <path d="M200 205 L188 240 L200 300 L212 240 Z" fill="#3B82F6" />
-            <path d="M150 200 Q175 210 200 200 L170 300 Z" fill="#2B221C" />
-            <path d="M250 200 Q225 210 200 200 L230 300 Z" fill="#2B221C" />
-            <circle cx="200" cy="130" r="88" fill="#C98E64" />
-            <path d="M116 112 Q120 40 205 42 Q285 44 288 112 Q262 80 210 82 Q150 84 116 112 Z" fill="#1E1714" />
-            <path d="M140 165 Q200 222 260 165 Q256 208 200 214 Q144 208 140 165 Z" fill="#1E1714" />
+            <path d="M110 250 Q110 150 200 150 Q290 150 290 250 L290 330 Q290 392 200 392 Q110 392 110 330 Z" fill="#2B2B2B" />
+            <path d="M200 200 L168 392 L232 392 Z" fill="#F5F5F5" />
+            <path d="M200 205 L188 240 L200 300 L212 240 Z" fill="#6B6B6B" />
+            <path d="M150 200 Q175 210 200 200 L170 300 Z" fill="#1C1C1C" />
+            <path d="M250 200 Q225 210 200 200 L230 300 Z" fill="#1C1C1C" />
+            <circle cx="200" cy="130" r="88" fill="#BDBDBD" />
+            <path d="M116 112 Q120 40 205 42 Q285 44 288 112 Q262 80 210 82 Q150 84 116 112 Z" fill="#111111" />
+            <path d="M140 165 Q200 222 260 165 Q256 208 200 214 Q144 208 140 165 Z" fill="#111111" />
             {[160, 240].map((x) => (
               <g key={x}>
-                <ellipse cx={x} cy="128" rx="16" ry={blink ? 2 : 17} fill="#F2F4F7" style={{ transition: 'ry .08s' }} />
-                {!blink && <circle cx={x + eye.x} cy={128 + eye.y} r="8" fill="#0E1116" />}
+                <ellipse cx={x} cy="128" rx="16" ry={blink ? 2 : 17} fill="#F5F5F5" style={{ transition: 'ry .08s' }} />
+                {!blink && <circle cx={x + eye.x} cy={128 + eye.y} r="8" fill="#0A0A0A" />}
                 {!blink && <circle cx={x + eye.x + 3} cy={124 + eye.y} r="2.4" fill="#fff" />}
               </g>
             ))}
-            <path d="M184 178 Q200 188 216 178" stroke="#C98E64" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <path d="M184 178 Q200 188 216 178" stroke="#3A3A3A" strokeWidth="5" fill="none" strokeLinecap="round" />
             <g key={wave} style={{ transformOrigin: '280px 250px', animation: wave ? 'wave 1s cubic-bezier(.3,1.4,.5,1)' : undefined }}>
-              <path d="M282 250 Q330 230 336 180" stroke="#3A2C22" strokeWidth="26" fill="none" strokeLinecap="round" />
-              <rect x="318" y="140" width="34" height="56" rx="8" fill="#0E1116" stroke="#3B82F6" strokeWidth="3" />
-              <circle cx="335" cy="186" r="3" fill="#3B82F6" />
+              <path d="M282 250 Q330 230 336 180" stroke="#2B2B2B" strokeWidth="26" fill="none" strokeLinecap="round" />
+              <rect x="318" y="140" width="34" height="56" rx="8" fill="#0A0A0A" stroke="#FFFFFF" strokeWidth="3" />
+              <circle cx="335" cy="186" r="3" fill="#FFFFFF" />
             </g>
-            <path d="M118 250 Q88 290 112 330" stroke="#3A2C22" strokeWidth="26" fill="none" strokeLinecap="round" />
+            <path d="M118 250 Q88 290 112 330" stroke="#2B2B2B" strokeWidth="26" fill="none" strokeLinecap="round" />
           </g>
         </g>
         <style>{`@keyframes wave{0%{transform:rotate(0)}25%{transform:rotate(-22deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-12deg)}100%{transform:rotate(0)}}`}</style>
@@ -1486,7 +1486,7 @@ function SkillsPage() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {STACK.map((g, i) => (
             <Fade key={g.g} delay={i * 70}>
-              <div onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)} className={`h-full rounded-3xl border p-6 transition-all duration-300 ${hover === i ? 'border-blue bg-blue/10 -translate-y-1' : 'border-line bg-panel'}`}>
+              <div onPointerEnter={() => setHover(i)} onPointerLeave={() => setHover(null)} className={`h-full rounded-3xl border p-6 transition-all duration-300 ${hover === i ? 'border-blue bg-white/[0.05] -translate-y-1' : 'border-line bg-panel'}`}>
                 <p className="font-mono text-[11px] text-blue-soft">{String(i + 1).padStart(2, '0')}</p>
                 <h3 className="mt-2 font-bold tracking-tight">{g.g}</h3>
                 <p className="mt-1 text-sm text-mute">{g.d}</p>
@@ -1505,7 +1505,7 @@ function SkillsPage() {
 
       <Wrap>
         <div className="rounded-3xl border border-line bg-gradient-to-br from-panel2 to-panel p-6 md:p-12 grid lg:grid-cols-12 gap-10 items-center overflow-hidden relative">
-          <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-blue/20 blur-3xl pointer-events-none" />
+          <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-white/[0.07] blur-3xl pointer-events-none" />
           <div className="lg:col-span-7 relative">
             <Label>The unfair advantage</Label>
             <h2 className="text-2xl md:text-4xl font-bold tracking-tight">
@@ -1515,7 +1515,7 @@ function SkillsPage() {
             <p className="mt-3 text-mute leading-relaxed max-w-xl">In sales that means I can storyboard an explainer, sketch a demo visual, or turn a dry pitch into something a buyer remembers.</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {['Character animation', '2D animation', '3D animation'].map((t, i) => (
-                <span key={t} className="rounded-full border border-blue/40 bg-blue/10 text-blue-soft px-3.5 py-1.5 text-sm" style={{ animation: `floaty 5s ${i * 0.4}s ease-in-out infinite` }}>
+                <span key={t} className="rounded-full border border-blue/40 bg-white/[0.05] text-blue-soft px-3.5 py-1.5 text-sm" style={{ animation: `floaty 5s ${i * 0.4}s ease-in-out infinite` }}>
                   {t}
                 </span>
               ))}
@@ -1598,7 +1598,7 @@ function ContactPage() {
               <legend className="text-xs text-mute mb-2">What are you hiring for?</legend>
               <div className="flex flex-wrap gap-2">
                 {[...ROLES, 'Freelance / project', 'Something else'].map((r) => (
-                  <button type="button" key={r} onClick={() => setRole(r)} aria-pressed={role === r} className={`rounded-full px-3.5 py-1.5 text-sm border transition-all ${role === r ? 'bg-blue border-blue text-white' : 'border-line text-mute hover:text-ink'}`}>
+                  <button type="button" key={r} onClick={() => setRole(r)} aria-pressed={role === r} className={`rounded-full px-3.5 py-1.5 text-sm border transition-all ${role === r ? 'bg-blue border-blue text-bg' : 'border-line text-mute hover:text-ink'}`}>
                     {r}
                   </button>
                 ))}
@@ -1635,8 +1635,8 @@ function ContactPage() {
               <p className="mt-2 text-lg font-semibold">{ME.waLabel}</p>
             </a>
             <a href={ME.linkedin} target="_blank" rel="noreferrer" data-cursor="visit" className="rounded-3xl bg-blue p-6 hover:bg-blue-deep transition-colors">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-white/70">LinkedIn</p>
-              <p className="mt-2 text-lg font-semibold text-white">Connect with me ↗</p>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-bg/60">LinkedIn</p>
+              <p className="mt-2 text-lg font-semibold text-bg">Connect with me ↗</p>
             </a>
           </div>
         </div>

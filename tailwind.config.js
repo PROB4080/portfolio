@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#0E1116',
-        panel: '#141920',
-        panel2: '#1A2029',
-        line: '#252C37',
-        ink: '#F2F4F7',
-        mute: '#8A94A6',
-        blue: { DEFAULT: '#3B82F6', soft: '#93C5FD', deep: '#1D4ED8' },
-        live: '#4ADE80',
+        bg: '#0A0A0A',
+        panel: '#121212',
+        panel2: '#1A1A1A',
+        line: '#2A2A2A',
+        ink: '#F5F5F5',
+        mute: '#8F8F8F',
+        blue: { DEFAULT: '#FFFFFF', soft: '#A8A8A8', deep: '#D4D4D4' },
+        live: '#FFFFFF',
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
