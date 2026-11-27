@@ -79,7 +79,7 @@ const OBJECTIONS = [
   { q: 'I’m not the right person.', a: 'Thanks for saying so, that saves us both time. Who usually owns this? And would you mind if I mention we spoke?' },
 ];
 
-const ROLES = ['SDR', 'BDR', 'Account Executive', 'Business Development', 'Account Management'];
+const ROLES = ['Business Development', 'Outbound Growth', 'Sales Closer', 'Account Executive', 'Account Management'];
 
 /* ================================================================== */
 /*  Router (hash based, works on GitHub Pages)                         */
@@ -790,7 +790,7 @@ function HomePage({ ready }: { ready: boolean }) {
           <Fade delay={240}>
             <TiltCard to="contact" n="05" title="Contact" body="Write me a message that lands on WhatsApp or email.">
               <div className="absolute inset-4 flex flex-col gap-2">
-                <span className="self-start rounded-2xl rounded-tl-sm bg-panel2 px-3 py-1.5 text-[10px] text-mute">Hi Prottoy, we’re hiring an SDR…</span>
+                <span className="self-start rounded-2xl rounded-tl-sm bg-panel2 px-3 py-1.5 text-[10px] text-mute">Hi Prottoy, we need a closer…</span>
                 <span className="self-end rounded-2xl rounded-tr-sm bg-blue px-3 py-1.5 text-[10px] text-white translate-y-2 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">Let’s talk this week 👋</span>
               </div>
             </TiltCard>
@@ -1486,7 +1486,7 @@ function DhakaClock() {
 function ContactPage() {
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
-  const [role, setRole] = useState('SDR');
+  const [role, setRole] = useState(ROLES[0]);
   const [note, setNote] = useState('');
   const [copied, setCopied] = useState(false);
 
